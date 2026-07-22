@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:desing_system/design_system.dart';
 import 'package:example/config/routes/app_routes.dart';
 
-
 final Uri _urlYouTubeChannel = Uri.parse('https://youtube.com/c/weincode');
 final Uri _urlWeinDs = Uri.parse(
   'https://zeroheight.com/1dfd58e88/p/82f7b2-weinds',
@@ -52,6 +51,7 @@ class HomePage extends StatelessWidget {
                       children: [
                         DesignStyledCard(
                           title: 'Atom',
+
                           buttonText: 'Conocer más',
                           illustrationType: DesignIllustrationType.atom,
                           onPressed: () {
@@ -93,58 +93,64 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
-          Expanded(
-            child: Container(
-              width: MediaQuery.of(context).size.width,
-              decoration: const BoxDecoration(
-                color: DesignColors.light,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(24),
-                  topRight: Radius.circular(24)
-                )
+            Expanded(
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                decoration: const BoxDecoration(
+                  color: DesignColors.light,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(24),
+                    topRight: Radius.circular(24),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: ListView(
+                    children: [
+                      const Text(
+                        'Recomendado',
+                        style: TextStyle(
+                          fontFamily: DesignFoundationTypo.familyHeadings,
+                          fontWeight: FontWeight.bold,
+                          color: DesignColors.strongPrimary,
+                          fontSize: DesignFoundationTypo.fontSizeH4,
+                        ),
+                      ),
+                      const SizedBox(height: 28),
+                      DesignActionCard(
+                        title: 'Canal de Youtube',
+                        buttonText: 'Aprende más!',
+                        description:
+                            'Visita nuestro canal de YouTube para más contenido.',
+                        illustrationType: DesignIllustrationType.programming,
+                        cardType: DesignActionCardType.primary,
+                        onPressed: () => launchUrl(_urlYouTubeChannel),
+                      ),
+                      const SizedBox(height: 12),
+                      DesignActionCard(
+                        title: 'Fundamentos',
+                        buttonText: 'Aprende más!',
+                        description:
+                            'Conoce más sobre nuestro sistema de diseño.',
+                        illustrationType: DesignIllustrationType.designWhite,
+                        cardType: DesignActionCardType.secondary,
+                        onPressed: () => launchUrl(_urlWeinDsFund),
+                      ),
+                      const SizedBox(height: 12),
+                      DesignActionCard(
+                        title: 'Documentación',
+                        buttonText: 'Aprende más!',
+                        description:
+                            'Conoce la documentación de nuestro sistema de diseño.',
+                        illustrationType: DesignIllustrationType.consulting,
+                        cardType: DesignActionCardType.tertiary,
+                        onPressed: () => launchUrl(_urlWeinDs),
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: ListView(
-                  children: [
-                    const Text('Recomendado',
-                    style: TextStyle(
-                      fontFamily: DesignFoundationTypo.familyHeadings,
-                      fontWeight: FontWeight.bold,
-                      color: DesignColors.strongPrimary,
-                      fontSize: DesignFoundationTypo.fontSizeH4
-                    ),
-                    ),
-                    const SizedBox(height: 28),
-                    DesignActionCard(
-                      title: 'Canal de Youtube', 
-                      buttonText: 'Aprende más!', 
-                      description: 'Visita nuestro canal de YouTube para más contenido.', 
-                      illustrationType: DesignIllustrationType.programming, 
-                      cardType: DesignActionCardType.primary,
-                      onPressed: () => launchUrl(_urlYouTubeChannel)),
-                    const SizedBox(height: 12),
-                    DesignActionCard(
-                      title: 'Fundamentos', 
-                      buttonText: 'Aprende más!', 
-                      description: 'Conoce más sobre nuestro sistema de diseño.', 
-                      illustrationType: DesignIllustrationType.designWhite, 
-                      cardType: DesignActionCardType.secondary,
-                      onPressed: () => launchUrl(_urlWeinDsFund)),
-                    const SizedBox(height: 12),
-                    DesignActionCard(
-                      title: 'Documentación', 
-                      buttonText: 'Aprende más!', 
-                      description: 'Conoce la documentación de nuestro sistema de diseño.', 
-                      illustrationType: DesignIllustrationType.consulting, 
-                      cardType: DesignActionCardType.tertiary,
-                      onPressed: () => launchUrl(_urlWeinDs)),
-                  ],
-                ),
-                ),
-            )
-            )
-          
+            ),
           ],
         ),
       ),
